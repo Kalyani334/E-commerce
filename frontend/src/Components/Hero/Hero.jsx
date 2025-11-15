@@ -1,10 +1,18 @@
 import React from "react";
 import "./Hero.css";
 import hero_image from "../Assets/hero_image.png";
+import { useNavigate } from 'react-router-dom';
 import hand_icon from "../Assets/hand_icon.png";
 import arrow_icon from "../Assets/arrow.png";
 
 const Hero = () => {
+
+  const navigate = useNavigate();
+
+  const goToMen = () => {
+    navigate('/men');
+  };
+
   return (
     <div className="hero">
       <div className="hero-left">
@@ -12,16 +20,18 @@ const Hero = () => {
         <div>
           <div className="hero-hand-icon">
             <p>new</p>
-            <img src={hand_icon} alt="" />
+            <img src={hand_icon} alt="hand icon" />
           </div>
           <p>collections</p>
           <p>for everyone</p>
         </div>
         <div className="hero-latest-btn">
-          <div>Latest Collection</div>
-          <img src={arrow_icon} alt="" />
+          <button onClick={goToMen}>
+            Latest Collection
+          </button>
         </div>
       </div>
+
       <div className="hero-right">
         <img src={hero_image} alt="hero" />
       </div>
